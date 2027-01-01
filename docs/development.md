@@ -34,11 +34,11 @@ To check the wheel against a published runtime and verified base:
 
 ```sh
 uv build --wheel
-uv run --script tools/check-install dist/*.whl --channel main
+uv run --script tools/check-install dist/*.whl --channel stable
 ```
 
 This Linux CPU check requires the normal probe jail. For the separate optional
 CI job, set repository variable `DINKSTER_LOCKED_INSTALL_CHECK` to `true` and
-`DINKSTER_INSTALL_CHANNEL` to `main` or `stable`. Use local `--mirror` for a
+`DINKSTER_INSTALL_CHANNEL` to `stable` or `nightly`. Use local `--mirror` for a
 trusted runtime mirror and `--store` to choose the download cache. Defaults,
 provisioning and refusal behavior are defined in `tools/check-install`.

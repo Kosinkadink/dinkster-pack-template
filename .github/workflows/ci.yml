@@ -53,7 +53,7 @@ jobs:
           path: dist
       - name: Check locked installation against the chosen published runtime
         env:
-          CHANNEL: ${{ vars.DINKSTER_INSTALL_CHANNEL || 'main' }}
+          CHANNEL: ${{ vars.DINKSTER_INSTALL_CHANNEL || 'stable' }}
         run: uv run --script tools/check-install dist/*.whl --channel "$CHANNEL"
 
   publish:

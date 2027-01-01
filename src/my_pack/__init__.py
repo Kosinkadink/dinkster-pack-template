@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from dinkster_api.v1 import InputSpec, Node, NodeSchema, OutputSpec, TypeExpr
+from dinkster_api.v1 import Input, Node, NodeSchema, Output, TypeExpr
 
 
 class Shout(Node):
@@ -17,11 +17,11 @@ class Shout(Node):
             display_name="Shout",
             category="text",
             description="Uppercase the text and repeat it.",
-            inputs=(
-                InputSpec("text", TypeExpr.concrete("STRING")),
-                InputSpec("times", TypeExpr.concrete("INT"), required=False, default=1),
+            body=(
+                Input("text", TypeExpr.concrete("STRING")),
+                Input("times", TypeExpr.concrete("INT"), required=False, default=1),
+                Output("shouted", TypeExpr.concrete("STRING")),
             ),
-            outputs=(OutputSpec("shouted", TypeExpr.concrete("STRING")),),
         )
 
     @classmethod
