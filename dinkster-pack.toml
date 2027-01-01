@@ -3,8 +3,8 @@
 name = "my-pack"
 # Public PEP 440 release; must match the wheel metadata and submitted version.
 version = "0.1.0"
-# The lower bound is the first engine version providing the APIs imported here.
-engine = ">=0.0.2,<0.1"
+# The lower bound is the oldest engine tested with this example.
+engine = ">=0.0.28,<0.1"
 # Every node id must fall under a claimed namespace. Use your own pack name.
 namespaces = ["my-pack"]
 # Runtime Python dependencies must match the wheel's Requires-Dist, pinned exactly.

@@ -2,8 +2,8 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#   "dinkster-api @ git+https://github.com/Kosinkadink/Dinkster.git@9ada7f6240fda0e5a8748e5bcbbe0ccdc369d54f#subdirectory=packages/dinkster-api",
-#   "dinkster-supervisor @ git+https://github.com/Kosinkadink/Dinkster.git@9ada7f6240fda0e5a8748e5bcbbe0ccdc369d54f#subdirectory=packages/dinkster-supervisor",
+#   "dinkster-api==0.0.28",
+#   "dinkster-supervisor==0.0.29",
 # ]
 # ///
 """Check a built wheel in a disposable, locked published runtime environment."""
@@ -28,7 +28,7 @@ from packaging.specifiers import SpecifierSet
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wheel", type=Path)
-    parser.add_argument("--channel", choices=("stable", "main"), default="main")
+    parser.add_argument("--channel", choices=("stable", "nightly"), default="stable")
     parser.add_argument("--variant", default="linux-cpu")
     parser.add_argument("--mirror", default="https://releases.dinkster.org")
     parser.add_argument(
